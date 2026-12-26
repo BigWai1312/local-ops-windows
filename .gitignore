@@ -31,3 +31,8 @@ release/
 *.zip
 *.tar.gz
 *.sha256
+
+# Windows Lite local state
+rust/target/
+rust/logs/
+rust/cache/

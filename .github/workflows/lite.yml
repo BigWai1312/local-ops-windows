@@ -1,0 +1,26 @@
+name: Local Ops Lite
+on:
+  push:
+    branches: [main]
+    paths: ['rust/**', '.github/workflows/lite.yml']
+  pull_request:
+    paths: ['rust/**', '.github/workflows/lite.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: cargo fmt --check
+      - run: cargo test --locked
+      - run: cargo build --release --locked
